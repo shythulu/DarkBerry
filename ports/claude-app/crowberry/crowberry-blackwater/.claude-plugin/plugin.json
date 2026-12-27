@@ -1,0 +1,11 @@
+{
+  "name": "crowberry-blackwater",
+  "version": "0.3.0",
+  "description": "Darkest. Deeper surfaces, the same berries as Mire. Backgrounds cooled to inky violet.",
+  "author": {
+    "name": "shythulu"
+  },
+  "homepage": "https://darkberry.slacklab.ca",
+  "repository": "https://github.com/shythulu/DarkBerry",
+  "license": "MIT"
+}

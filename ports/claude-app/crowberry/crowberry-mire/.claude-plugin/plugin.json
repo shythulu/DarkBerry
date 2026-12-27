@@ -1,0 +1,11 @@
+{
+  "name": "crowberry-mire",
+  "version": "0.3.0",
+  "description": "Dark. The main flavour, berries at full strength. Backgrounds cooled to inky violet.",
+  "author": {
+    "name": "shythulu"
+  },
+  "homepage": "https://darkberry.slacklab.ca",
+  "repository": "https://github.com/shythulu/DarkBerry",
+  "license": "MIT"
+}

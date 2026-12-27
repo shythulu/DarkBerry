@@ -1,0 +1,11 @@
+{
+  "name": "blueberry-blackwater",
+  "version": "0.3.0",
+  "description": "Darkest. Deeper surfaces, the same berries as Mire. Backgrounds cooled to a dusty slate blue.",
+  "author": {
+    "name": "shythulu"
+  },
+  "homepage": "https://darkberry.slacklab.ca",
+  "repository": "https://github.com/shythulu/DarkBerry",
+  "license": "MIT"
+}

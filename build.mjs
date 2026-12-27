@@ -14,6 +14,7 @@ import { indexRoles, flavourContext } from "./lib/resolve.mjs";
 import { fillSettled, FILL_ON_BACKGROUND, TEXT_ON_FILL } from "./lib/derive.mjs";
 import { Canvas } from "./lib/png.mjs";
 import { loadTints, NON_ACCENT } from "./lib/tints.mjs";
+import { makeColors } from "./vendor/claude-mod/make-colors.mjs";
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 const read = (rel) => fs.readFileSync(path.resolve(root, rel), "utf8");
@@ -158,6 +159,7 @@ const obsidianT = read("src/ports/obsidian.css"), obsidianManifestT = read("src/
 const kdeT = read("src/ports/kde.colors"), konsoleT = read("src/ports/konsole.colorscheme");
 const nimbalystT = read("src/ports/nimbalyst.json"), microT = read("src/ports/micro.micro");
 const claudeCodeT = read("src/ports/claude-code.json");
+const claudeAppT = read("src/ports/claude-app.json"), claudeAppJs = read("src/ports/claude-app.js");
 const t3codeT = read("src/ports/t3code.json"), thunderbirdT = read("src/ports/thunderbird.json"), thunderbirdCss = read("src/ports/thunderbird.css");
 const darkReaderT = read("src/ports/dark-reader.txt");
 const kateT = read("src/ports/kate.theme"), chromeT = read("src/ports/chrome.json");
@@ -386,6 +388,10 @@ mustBe("claude-code", claudeCodeT, "status", "{ui.success}, {ui.error}, {ui.warn
 mustBe("claude-code", claudeCodeT, "diff lines", "{ui.diff.added} and {ui.diff.removed}", /"diffAdded": "\{ui\.diff\.added\}",\n\s*"diffRemoved": "\{ui\.diff\.removed\}"/);
 mustBe("claude-code", claudeCodeT, "inverseText", "{ui.on.error} (text on any status fill)", /"inverseText": "\{ui\.on\.error\}"/);
 mustBe("claude-code", claudeCodeT, "promptBorder", "{ui.border.inactive}", /"promptBorder": "\{ui\.border\.inactive\}"/);
+mustBe("claude-app", claudeAppT, "page", "{ui.background}, or {ui.pane.secondary} on Wisp", /"dark": \{ "surface-0": "\{ui\.background\}".*\n\s*"light": \{ "surface-0": "\{ui\.pane\.secondary\}", "surface-1": "\{ui\.background\}"/);
+mustBe("claude-app", claudeAppT, "text", "{ui.text}", /"text-primary": "\{ui\.text\}"/);
+mustBe("claude-app", claudeAppT, "status", "{ui.error}, {ui.success}, {ui.warning}", /"danger": "\{ui\.error\}",\n\s*"success": "\{ui\.success\}",\n\s*"warning": "\{ui\.warning\}"/);
+mustBe("claude-app", claudeAppT, "diff marks", "{ui.success}, {syntax.diff.removed}, {ui.warning}", /"added": "\{ui\.success\}",\n\s*"removed": "\{syntax\.diff\.removed\}",\n\s*"modified": "\{ui\.warning\}"/);
 mustBe("thunderbird", thunderbirdT, "sidebar_highlight", "{ui.fill} under {ui.on.fill} (Thunderbird's row selection and primary buttons)", /"sidebar_highlight": "\{ui\.fill\}",\n\s*"sidebar_highlight_text": "\{ui\.on\.fill\}"/);
 mustBe("thunderbird", thunderbirdT, "popup_highlight", "{ui.fill} under {ui.on.fill}", /"popup_highlight": "\{ui\.fill\}",\n\s*"popup_highlight_text": "\{ui\.on\.fill\}"/);
 mustBe("thunderbird", thunderbirdT, "toolbar_field_highlight", "{ui.selection} under {ui.text}", /"toolbar_field_highlight": "\{ui\.selection\}",\n\s*"toolbar_field_highlight_text": "\{ui\.text\}"/);
@@ -488,6 +494,24 @@ for (const ctx of ctxs) {
   const cc = JSON.parse(fill(ctx, claudeCodeT, "claude-code"));
   cc.overrides = applyOverrides("claude-code", "json", cc.overrides, ctx);
   out(`ports/claude-code/${slug}.json`, cc);
+  // The Claude app: a Claude Code mod per dark flavour, with Wisp as its light half, as T3 Code.
+  // The app's design system has about a hundred colour names; its own generator derives them
+  // from the few the template sets, and says when the app would ignore the result.
+  if (ctx.f.dark) {
+    const { surfaces, text, roles, git } = JSON.parse(claudeAppT);
+    const half = (c) => {
+      const t = JSON.parse(fill(c, JSON.stringify({ anchors: { ...surfaces[c.f.dark ? "dark" : "light"], ...text }, roles, git }), "claude-app"));
+      return { gray: { anchors: t.anchors }, roles: t.roles, git: t.git };
+    };
+    const { theme, problems } = makeColors({ label: full, light: half(ctxs.find((c) => !c.f.dark)), dark: half(ctx) });
+    for (const p of problems) if (p.startsWith("Desktop won't paint")) errors.push(`claude-app: ${full}: ${p}`);
+    out(`ports/claude-app/${slug}/.claude-plugin/plugin.json`, {
+      name: slug, version: P.version, description: meta(ctx).DESCRIPTION, author: { name: P.author },
+      homepage: P.homepage, repository: P.repository, license: "MIT",
+    });
+    out(`ports/claude-app/${slug}/hooks/hooks.json`, { modules: ["./register.js"] });
+    out(`ports/claude-app/${slug}/hooks/register.js`, fill(ctx, claudeAppJs, "claude-app").replace("%COLORS%", () => JSON.stringify(theme, null, 2)));
+  }
   // Dark Reader: dark flavours only, one settings sheet each, named as its Color Scheme list names them.
   // With a custom Selection it paints selected text white under HSL lightness 0.5 and black above,
   // whatever Text is, so the selection has to stay dark enough for white in every flavour and tint.
@@ -584,6 +608,15 @@ out("ports/vscode/package.json", {
   contributes: { themes: ctxs.map((x) => ({ label: `${P.name} ${x.f.name}`, uiTheme: x.f.dark ? "vs-dark" : "vs", path: `./themes/${P.id}-${x.id}-color-theme.json` })) },
 });
 if (!TINT) {
+  // Claude Code installs a plugin from a marketplace file at a repository's root, so this one
+  // lists the Claude app port's mods, every edition's, and the repository needs no mirror.
+  out(".claude-plugin/marketplace.json", {
+    name: P.id, owner: { name: P.author },
+    plugins: TINT_LIST.flatMap((e) => Object.entries(e.pal.flavours).filter(([, f]) => f.dark).map(([fid, f]) => ({
+      name: `${e.id}-${fid}`, source: `./ports/claude-app/${e.id === "darkberry" ? "" : `${e.id}/`}${e.id}-${fid}`,
+      description: `${e.name} ${f.name} for the Claude app, with Wisp in light mode.`,
+    }))),
+  });
   // The two formats that hold every tint in one unit: a second VS Code extension with all
   // twenty themes (each tint build adds its four under with-tints/themes/), and one GIMP
   // palette file with every tint's colours.
@@ -762,6 +795,7 @@ walk("chrome", JSON.parse(chromeT).theme.colors, "colors");
 walk("nimbalyst", JSON.parse(nimbalystT.replace(/%ISDARK%/, "true")).colors, "colors");
 walk("t3code", JSON.parse(t3codeT).colors, "colors");
 walk("claude-code", JSON.parse(claudeCodeT).overrides, "overrides");
+{ const { $comment, ...keys } = JSON.parse(claudeAppT); walk("claude-app", keys); }
 walk("kate", JSON.parse(kateT));
 walk("vscode", VS.colors, "colors");
 walk("vscode", { tokenColors: VS.tokenColors.map((t) => ({ name: t.name, ...t.settings })) });

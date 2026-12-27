@@ -1,0 +1,11 @@
+{
+  "name": "cloudberry-fen",
+  "version": "0.3.0",
+  "description": "Soft dark. The gentlest dark flavour, a shade above Mire. Backgrounds warmed toward ripe peach.",
+  "author": {
+    "name": "shythulu"
+  },
+  "homepage": "https://darkberry.slacklab.ca",
+  "repository": "https://github.com/shythulu/DarkBerry",
+  "license": "MIT"
+}

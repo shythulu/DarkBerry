@@ -49,6 +49,7 @@ tools/apply-patch.mjs     applies a patch exported from Darkberry Studio, then r
 tools/site.mjs            builds the GitHub Pages showcase into site/
 tools/npp-template.mjs    rebuilds src/ports/notepadpp.xml from Notepad++'s stylers.model.xml
 lib/resolve.mjs           role resolution shared by the build and the site
+.claude-plugin/           generated: makes this repository a Claude Code marketplace for ports/claude-app
 STYLE_GUIDE.md            the rules
 docs/PORT_CREATION.md     how a port is laid out and added, after Catppuccin's port-creation guide
 ```
@@ -103,6 +104,7 @@ build them yourself with `./package.sh`, which writes each port's packages into 
 ### Artificial Intelligence
 
 - [Claude Code](ports/claude-code#readme)
+- [Claude](ports/claude-app#readme)
 - [T3 Code](ports/t3code#readme)
 
 ### Libraries
