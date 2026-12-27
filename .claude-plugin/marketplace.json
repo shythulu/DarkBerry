@@ -1,0 +1,83 @@
+{
+  "name": "darkberry",
+  "owner": {
+    "name": "shythulu"
+  },
+  "plugins": [
+    {
+      "name": "darkberry-blackwater",
+      "source": "./ports/claude-app/darkberry-blackwater",
+      "description": "Darkberry Blackwater for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "darkberry-mire",
+      "source": "./ports/claude-app/darkberry-mire",
+      "description": "Darkberry Mire for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "darkberry-fen",
+      "source": "./ports/claude-app/darkberry-fen",
+      "description": "Darkberry Fen for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "lingonberry-fen",
+      "source": "./ports/claude-app/lingonberry/lingonberry-fen",
+      "description": "Lingonberry Fen for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "lingonberry-mire",
+      "source": "./ports/claude-app/lingonberry/lingonberry-mire",
+      "description": "Lingonberry Mire for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "lingonberry-blackwater",
+      "source": "./ports/claude-app/lingonberry/lingonberry-blackwater",
+      "description": "Lingonberry Blackwater for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "cloudberry-fen",
+      "source": "./ports/claude-app/cloudberry/cloudberry-fen",
+      "description": "Cloudberry Fen for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "cloudberry-mire",
+      "source": "./ports/claude-app/cloudberry/cloudberry-mire",
+      "description": "Cloudberry Mire for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "cloudberry-blackwater",
+      "source": "./ports/claude-app/cloudberry/cloudberry-blackwater",
+      "description": "Cloudberry Blackwater for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "crowberry-fen",
+      "source": "./ports/claude-app/crowberry/crowberry-fen",
+      "description": "Crowberry Fen for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "crowberry-mire",
+      "source": "./ports/claude-app/crowberry/crowberry-mire",
+      "description": "Crowberry Mire for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "crowberry-blackwater",
+      "source": "./ports/claude-app/crowberry/crowberry-blackwater",
+      "description": "Crowberry Blackwater for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "blueberry-fen",
+      "source": "./ports/claude-app/blueberry/blueberry-fen",
+      "description": "Blueberry Fen for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "blueberry-mire",
+      "source": "./ports/claude-app/blueberry/blueberry-mire",
+      "description": "Blueberry Mire for the Claude app, with Wisp in light mode."
+    },
+    {
+      "name": "blueberry-blackwater",
+      "source": "./ports/claude-app/blueberry/blueberry-blackwater",
+      "description": "Blueberry Blackwater for the Claude app, with Wisp in light mode."
+    }
+  ]
+}

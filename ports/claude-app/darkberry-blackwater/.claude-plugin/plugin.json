@@ -1,0 +1,11 @@
+{
+  "name": "darkberry-blackwater",
+  "version": "0.3.0",
+  "description": "Darkest. Deeper surfaces, the same berries as Mire. Blood in bog water.",
+  "author": {
+    "name": "shythulu"
+  },
+  "homepage": "https://darkberry.slacklab.ca",
+  "repository": "https://github.com/shythulu/DarkBerry",
+  "license": "MIT"
+}

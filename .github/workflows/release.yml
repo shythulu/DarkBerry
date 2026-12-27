@@ -116,6 +116,8 @@ jobs:
             echo
             echo "**✳️ Claude Code** — unzip \`darkberry-claude-code-$version.zip\` into \`~/.claude/themes/\`, then pick a flavour with \`/theme\`; pair it with the same flavour in your terminal, which owns the background."
             echo
+            echo "**💬 Claude app** — in the desktop app, + > Plugins > Add marketplace with \`${{ github.repository }}\`, then add \`darkberry-mire\` or another dark flavour; each carries Wisp for light mode. In a terminal session: \`/plugin install darkberry-mire --marketplace ${{ github.repository }}\`."
+            echo
             echo "**📷 darktable** — unzip \`darkberry-darktable-$version.zip\` and copy a flavour beside darktable's own CSS (each file's header gives the path), then pick it under Preferences > General > Theme."
             echo
             echo "**🎨 GIMP** — the files in \`darkberry-gimp-$version.zip\` sit on top of a copy of GIMP's own \`Default\` theme; follow the steps in [the GIMP port's README](https://github.com/${{ github.repository }}/tree/main/ports/gimp#readme)."

@@ -1,0 +1,28 @@
+{
+  "$comment": "The colours of the Claude app port. build.mjs fills this once for the dark flavour and once for Wisp, passes both halves to vendor/claude-mod/make-colors.mjs, and writes the result into each mod's hooks/register.js, whose header (src/ports/claude-app.js) is the port's documentation. `surfaces` holds one ramp per scheme because the app wants its page to be the darkest surface in both: the dark flavours put the page on ui.background and lift every card, panel and menu one step to surface0 (structural: a raised surface; surface1 is too light under accent text on Fen, and the app then ignores the whole theme), and Wisp puts the page on ui.pane.secondary and lifts them to ui.background.",
+  "surfaces": {
+    "dark": { "surface-0": "{ui.background}", "surface-1": "{surface0}", "surface-2": "{surface0}", "surface-3": "{surface0}" },
+    "light": { "surface-0": "{ui.pane.secondary}", "surface-1": "{ui.background}", "surface-2": "{ui.background}", "surface-3": "{ui.background}" }
+  },
+  "text": {
+    "text-primary": "{ui.text}",
+    "text-secondary": "{subtext1}",
+    "text-muted": "{ui.text.muted}"
+  },
+  "roles": {
+    "accent": "{tint}",
+    "danger": "{ui.error}",
+    "success": "{ui.success}",
+    "warning": "{ui.warning}",
+    "pro": "{plum}"
+  },
+  "git": {
+    "added": "{ui.success}",
+    "removed": "{syntax.diff.removed}",
+    "modified": "{ui.warning}",
+    "merged": "{plum}",
+    "closed": "{ui.error}",
+    "conflicting": "{ui.warning}",
+    "draft": "{ui.text.muted}"
+  }
+}
