@@ -46,7 +46,7 @@ for (const { id, name, note, pal } of TINTS) {
 // the page loads them from raw.githubusercontent.com on hover, so the site carries none.
 const REG = json("src/ports.json"), CATS = json("src/categories.json");
 const FLAVOURS = Object.keys(P.flavours);
-const shotsOf = (key) => Object.fromEntries(palettes.map(([tint]) => {
+const shotsOf = (key) => Object.fromEntries(TINTS.map(({ id: tint }) => {
   const dir = tint === "darkberry" ? `ports/${key}/assets` : `ports/${key}/${tint}/assets`;
   return [tint, [dir, FLAVOURS.filter((f) => fs.existsSync(path.join(root, dir, `${f}.webp`)))]];
 }).filter(([, [, got]]) => got.length));

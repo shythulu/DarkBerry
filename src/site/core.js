@@ -10,6 +10,8 @@ if (FLS.includes(hf)) fl = hf;
 if (TINTS.includes(ht)) tn = ht;
 // The repository's tree on the published branch: the Ports page links each port's folder under it.
 const tree = D.tree;
+// The same branch's files served raw: the Ports page loads its screenshots from here.
+const raw = tree.replace("https://github.com/", "https://raw.githubusercontent.com/").replace("/tree/", "/");
 // Each page script pushes a render function here; apply() calls them after every flavour or tint change.
 const page = [];
 
